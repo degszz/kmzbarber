@@ -66,22 +66,97 @@ h1 {
   letter-spacing: 0.05em;
 }
 
+/* ===== Header (vidrio claro, se compacta al scrollear) ===== */
+.site-header {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: background-color 0.5s ease-out, box-shadow 0.5s ease-out;
+}
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.18);
+}
+.header-inner {
+  height: 72px;
+  transition: height 0.4s ease-out;
+}
+.site-header.is-scrolled .header-inner { height: 60px; }
+
+.header-logo {
+  width: 84px;
+  transition: width 0.4s ease-out, transform 0.3s ease-out;
+}
+.site-header.is-scrolled .header-logo { width: 68px; }
+
+@layer components {
+  .header-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: #171717;
+    color: #fff;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .header-icon-btn:hover { transform: scale(1.06); background: #404040; }
+}
+
 /* ===== Nav link underline animado (desktop) ===== */
+.nav-link {
+  position: relative;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #404040;
+  transition: color 0.25s ease;
+}
+.nav-link:hover { color: #0a0a0a; }
 .nav-link::after {
   content: '';
   position: absolute;
   bottom: 2px;
-  left: 50%;
-  width: 0;
+  left: 14px;
+  right: 14px;
   height: 2px;
-  background: #93c5fd;
-  border-radius: 1px;
-  transition: width 0.3s ease-out, left 0.3s ease-out;
+  background: #38bdf8;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
 }
+.nav-link:hover::after { transform: scaleX(1); }
 
-.nav-link:hover::after {
-  width: 60%;
-  left: 20%;
+/* ===== Drawer (menú móvil) ===== */
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+.drawer-item:hover { background: rgba(255, 255, 255, 0.08); }
+.drawer-num { font-size: 0.75rem; color: rgba(255, 255, 255, 0.35); font-variant-numeric: tabular-nums; }
+.drawer-chev { color: rgba(255, 255, 255, 0.3); transition: transform 0.2s ease, color 0.2s ease; }
+.drawer-item:hover .drawer-chev { transform: translateX(3px); color: #fff; }
+
+.drawer-link {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.4s ease-out, transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  transition-delay: 0ms;
+}
+#drawer.is-open .drawer-link {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: calc(120ms + var(--d, 0ms));
 }
 
 /* ===== Hamburger animado (3 barras → ✕) ===== */
@@ -119,7 +194,7 @@ h1 {
 
 /* ===== Scroll progress bar ===== */
 #scroll-progress {
-  background: linear-gradient(90deg, #a3a3a3, #c8c8c8, #e5e5e5);
+  background: linear-gradient(90deg, #262626, #737373, #262626);
   background-size: 200% 100%;
   animation: shimmer 3s linear infinite;
 }
